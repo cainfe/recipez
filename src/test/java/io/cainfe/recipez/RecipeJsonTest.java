@@ -22,8 +22,8 @@ public class RecipeJsonTest {
         assertThat(json.write(recipe)).isStrictlyEqualToJson("expected.json");
         assertThat(json.write(recipe)).hasJsonPathNumberValue("@.id");
         assertThat(json.write(recipe)).extractingJsonPathNumberValue("@.id").isEqualTo(99);
-        assertThat(json.write(recipe)).hasJsonPathStringValue("@.name");
-        assertThat(json.write(recipe)).extractingJsonPathStringValue("@.name").isEqualTo("Chicken Adobo");
+        assertThat(json.write(recipe)).hasJsonPathStringValue("@.title");
+        assertThat(json.write(recipe)).extractingJsonPathStringValue("@.title").isEqualTo("Chicken Adobo");
     }
 
     @Test 
@@ -31,12 +31,12 @@ public class RecipeJsonTest {
         String expected = """
             {
                 "id":99,
-                "name":"Chicken Adobo"
+                "title":"Chicken Adobo"
             }
             """;
         
         assertThat(json.parse(expected)).isEqualTo(new Recipe(99L, "Chicken Adobo"));
         assertThat(json.parseObject(expected).id()).isEqualTo(99);
-        assertThat(json.parseObject(expected).name()).isEqualTo("Chicken Adobo");
+        assertThat(json.parseObject(expected).title()).isEqualTo("Chicken Adobo");
     }
 }

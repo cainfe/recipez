@@ -1,5 +1,7 @@
 package io.cainfe.recipez;
 
-record Recipe (Long id, String name) {
+import org.springframework.data.annotation.Id;
+
+record Recipe (@Id Long id, String title) {
     
 }

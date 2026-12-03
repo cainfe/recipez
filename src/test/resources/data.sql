@@ -1,0 +1,1 @@
+INSERT INTO RECIPE(ID, TITLE) VALUES (99, 'Chicken Adobo');
